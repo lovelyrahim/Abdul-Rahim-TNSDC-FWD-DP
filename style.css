@@ -1,0 +1,301 @@
+/* General */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  transition: background 0.5s, color 0.5s;
+}
+header {
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.nav {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.nav a {
+  margin: 0 10px; color: white; text-decoration: none; position: relative;
+}
+.nav a::after {
+  content: ""; position: absolute; left: 0; bottom: -4px; height: 2px;
+  width: 0; background: yellow; transition: width 0.3s;
+}
+.nav a:hover::after, .nav a.active::after { width: 100%; }
+
+.section {
+  padding: 80px 20px; text-align: center;
+}
+
+/* Gradient Background Sections */
+.gradient {
+  background: linear-gradient(120deg, #00c6ff, #0072ff);
+  color: white;
+  border-radius: 30px;
+  margin: 20px;
+}
+
+/* Hero */
+.hero {
+  min-height: 90vh;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  background: linear-gradient(45deg, #ff6a00, #ee0979);
+  color: white;
+}
+.highlight { color: yellow; }
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  margin-top: 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+.glow {
+  background: #0072ff;
+  color: white;
+  box-shadow: 0 0 10px #0072ff, 0 0 20px #00c6ff;
+}
+.glow:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #00c6ff, 0 0 40px #0072ff;
+}
+
+/* Skills */
+.skill-bars {
+  max-width: 600px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.skill span {
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+  display: inline-block;
+}
+
+.bar {
+  position: relative;
+  height: 20px;
+  width: 100%;
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3) inset;
+}
+
+.bar .fill {
+  height: 100%;
+  width: 0;
+  border-radius: 12px;
+  background: linear-gradient(270deg, #ff00cc, #3333ff, #00ff99);
+  background-size: 400% 400%;
+  animation: gradientFlow 5s ease infinite, fillAnim 2s forwards;
+  box-shadow: 0 0 15px rgba(255,0,255,0.7);
+}
+
+.bar.funky .fill {
+  animation: gradientFlow 3s linear infinite, fillAnim 2s forwards;
+  background: linear-gradient(90deg, #ff512f, #dd2476, #24c6dc, #514a9d);
+  background-size: 300% 300%;
+}
+
+.percent {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+@keyframes gradientFlow {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+@keyframes fillAnim {
+  from { width: 0; }
+  to { width: var(--skill); }
+}
+
+
+/* Projects */
+.projects-grid {
+  display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+}
+.project-card {
+  background: white; padding: 40px; border-radius: 15px;
+  cursor: pointer; transition: all 0.4s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.project-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Contact Form with Floating Labels */
+.contact-info {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+}
+
+.contact-info p {
+  margin: 5px 0;
+}
+
+.contact-info a {
+  color: #ff6ec4;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.contact-info a:hover {
+  color: #7873f5;
+}
+/* Contact Form */
+.contact-form {
+  max-width: 500px;
+  margin: auto;
+  font-family: "Poppins", sans-serif; /* modern clean font */
+}
+
+.form-group {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  border: none;
+  border-bottom: 2px solid #ccc;
+  outline: none;
+  background: transparent;
+  color: var(--text-color);
+  transition: all 0.3s ease;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Glow effect when typing */
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-bottom: 2px solid #ff6ec4;
+  box-shadow: 0 2px 8px rgba(255, 110, 196, 0.4);
+}
+
+/* Floating Labels */
+.contact-form label {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  color: #aaa;
+  font-size: 1rem;
+  pointer-events: none;
+  transition: 0.3s ease all;
+  font-family: "Orbitron", sans-serif; /* funky tech font */
+}
+
+/* Move label when typing */
+.contact-form input:focus + label,
+.contact-form input:valid + label,
+.contact-form textarea:focus + label,
+.contact-form textarea:valid + label {
+  top: -8px;
+  left: 5px;
+  font-size: 0.8rem;
+  color: #ff6ec4;
+  font-weight: bold;
+}
+
+/* Textarea resize fix */
+.contact-form textarea {
+  min-height: 100px;
+  resize: none;
+}
+
+
+/* Modal */
+.modal {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex; justify-content: center; align-items: center;
+}
+.modal-content {
+  background: white; padding: 20px; border-radius: 10px;
+  max-width: 400px; text-align: center;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+.close { float: right; cursor: pointer; font-size: 22px; }
+
+/* Footer */
+footer { padding: 20px; text-align: center; background: #222; color: white; }
+
+/* Theme Toggle */
+.theme-toggle {
+  background: #fff; border: none; border-radius: 50%;
+  width: 40px; height: 40px; cursor: pointer; font-size: 18px;
+}
+
+/* Dark Mode */
+body.dark { background: #121212; color: #eee; }
+body.dark header { background: #000; }
+body.dark .project-card { background: #222; color: #fff; }
+body.dark .modal-content { background: #333; color: #fff; }
+
+/* Scroll animations */
+.reveal {/* Projects */
+.projects-grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.project-card {
+  background: #fff; /* brighter for light mode */
+  color: #222;
+  padding: 40px;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* subtle shadow */
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  background: linear-gradient(135deg, #0072ff, #00c6ff);
+  color: #fff; /* readable on hover */
+}
+
+/* Dark Theme Projects */
+body.dark .project-card {
+  background: #1e1e1e;
+  color: #eee;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+}
+
+body.dark .project-card:hover {
+  background: linear-gradient(135deg, #ff8a00, #e52e71);
+  color: #fff;
+}
+
+ 
+  opacity: 0; transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+.reveal.active { opacity: 1; transform: translateY(0); }
